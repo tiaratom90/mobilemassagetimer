@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-fullscreen">
+    <meta name="apple-mobile-web-app-title" content="Massage Timer">
+    <meta name="description" content="Professional massage session timer with progressive 4-dot indicator">
+    
+    <title>Massage Timer</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- App Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="mobile-styles.css">
+</head>
+<body>
+    <!-- Selection Screen -->
+    <div id="selection-screen">
+        <h1>Select Session Duration</h1>
+        <p>Tap screen to start/stop</p>
+        <div class="duration-buttons">
+            <button class="duration-btn" data-minutes="60">60 min</button>
+            <button class="duration-btn" data-minutes="90">90 min</button>
+            <button class="duration-btn" data-minutes="120">120 min</button>
+        </div>
+    </div>
+
+    <!-- Timer Screen -->
+    <div id="timer-screen" class="hidden">
+        <div class="back-button">←</div>
+        <div class="wake-indicator"></div>
+        
+        <div class="timer-layout">
+            <div class="timer-container timer-elapsed">
+                <div class="timer-label">Elapsed</div>
+                <div class="timer-value" id="elapsed-time">00:00</div>
+            </div>
+
+            <div class="timer-container clock">
+                <div class="timer-label">Current Time</div>
+                <div class="timer-value" id="current-time">00:00</div>
+            </div>
+
+            <div class="timer-container timer-countdown">
+                <div class="timer-label">Remaining</div>
+                <div class="timer-value" id="countdown-time">60:00</div>
+            </div>
+        </div>
+
+        <!-- Progress Dots -->
+        <div class="quarter-progress">
+            <div class="dot" data-quarter="1"></div>
+            <div class="dot" data-quarter="2"></div>
+            <div class="dot" data-quarter="3"></div>
+            <div class="dot" data-quarter="4"></div>
+        </div>
+
+        <div class="pause-indicator">PAUSE</div>
+    </div>
+
+    <script src="mobile-timer.js"></script>
+</body>
+</html>
